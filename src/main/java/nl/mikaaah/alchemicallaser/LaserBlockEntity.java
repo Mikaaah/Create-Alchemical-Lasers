@@ -147,7 +147,6 @@ public class LaserBlockEntity extends KineticBlockEntity {
         progress += Math.min(Math.abs(getSpeed()), LaserConfig.MAX_RPM.get()) / 32f;
         if (level.getGameTime() % 8 == 0) sendData();
         if (progress < found.value().duration()) return ProcessingResult.HOLD;
-        // Commit every complete recipe quantity in the held stack, in one cycle.
         var batch = found.value().rollBatch(stack.stack, level.random, operationLimit(found.value()));
         List<TransportedItemStack> results = new ArrayList<>();
         for (ItemStack out : batch.outputs()) {
@@ -168,10 +167,17 @@ public class LaserBlockEntity extends KineticBlockEntity {
         return ProcessingResult.PASS;
     }
     public float lensPitch() {
-        LensDefinition definition=lens().getItemHolder().getData(LensDefinition.TYPE);
-        if(definition!=null)return definition.pitch();
-        return switch (AlchemicalLaser.lensName(lens())) { case "growth" -> 1.15f; case "convergence" -> .9f;
-            case "splitting" -> 1.3f; case "power" -> .7f; case "eclipse" -> .6f; default -> 1f; }; }
+        LensDefinition definition = lens().getItemHolder().getData(LensDefinition.TYPE);
+        if (definition != null) return definition.pitch();
+        return switch (AlchemicalLaser.lensName(lens())) {
+            case "growth" -> 1.15f;
+            case "convergence" -> .9f;
+            case "splitting" -> 1.3f;
+            case "power" -> .7f;
+            case "eclipse" -> .6f;
+            default -> 1f;
+        };
+    }
     private void sound(String name, float volume, float pitch) {
         if (level != null && !level.isClientSide) level.playSound(null, worldPosition, AlchemicalLaser.AUDIO.get(name).get(),
             SoundSource.BLOCKS, volume * LaserConfig.SOUND_VOLUME.get().floatValue(), pitch);

@@ -28,7 +28,6 @@ public class LaserRenderer extends KineticBlockEntityRenderer<LaserBlockEntity> 
         }
         if (!be.isBeamActive()) return;
         int color = 0xff000000 | be.beamColor();
-        // Reuse Minecraft's animated beacon core, halo and native beacon texture.
         pose.pushPose();
         pose.translate(1, -.325, 0);
         pose.mulPose(Axis.ZP.rotationDegrees(180));

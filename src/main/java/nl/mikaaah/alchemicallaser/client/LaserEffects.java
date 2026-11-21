@@ -15,7 +15,7 @@ public final class LaserEffects {
         var level = be.getLevel(); var pos = be.getBlockPos();
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.player.distanceToSqr(pos.getX()+.5, pos.getY()+.5, pos.getZ()+.5) > 4096) return;
-        if (!be.isVirtual() && be.isBeamActive() && !(be.getSoundInstance() instanceof BeamSound sound && !sound.isStopped())) {
+        if (!be.isVirtual() && be.isBeamActive() && (!(be.getSoundInstance() instanceof BeamSound sound) || sound.isStopped())) {
             var sound = new BeamSound(be); be.setSoundInstance(sound); mc.getSoundManager().play(sound);
         }
         boolean charging = be.phase == LaserBlockEntity.Phase.CHARGING;

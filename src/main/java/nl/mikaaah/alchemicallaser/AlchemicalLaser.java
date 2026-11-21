@@ -71,10 +71,15 @@ public final class AlchemicalLaser {
             ? net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath() : "none";
     }
     public static int lensColor(ItemStack stack) {
-        LensDefinition definition=stack.getItemHolder().getData(LensDefinition.TYPE);
-        if(definition!=null)return definition.color();
-        return switch (lensName(stack)) { case "growth" -> 0x86c65b;
-            case "convergence" -> 0xf0b65d; case "splitting" -> 0x65d6d1; case "power" -> 0xe77e47;
-            case "eclipse" -> 0xa286dc; default -> 0x666b70; };
+        LensDefinition definition = stack.getItemHolder().getData(LensDefinition.TYPE);
+        if (definition != null) return definition.color();
+        return switch (lensName(stack)) {
+            case "growth" -> 0x86c65b;
+            case "convergence" -> 0xf0b65d;
+            case "splitting" -> 0x65d6d1;
+            case "power" -> 0xe77e47;
+            case "eclipse" -> 0xa286dc;
+            default -> 0x666b70;
+        };
     }
 }
