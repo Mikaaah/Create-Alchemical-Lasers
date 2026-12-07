@@ -49,7 +49,7 @@
   "emi.category.alchemicallaser.laser_processing": "Alchemical Laser Processing",
   "recipe.alchemicallaser.duration": "%s ticks at 32 RPM",
   "recipe.alchemicallaser.minimum": "Minimum speed: %s RPM",
-  "item.alchemicallaser.growth_lens": "Void Disintegration Lens",
+  "item.alchemicallaser.growth_lens": "Growth Lens",
   "item.alchemicallaser.convergence_lens": "Quartz Focus Lens",
   "item.alchemicallaser.splitting_lens": "Glacies Cryo Lens",
   "item.alchemicallaser.power_lens": "Ignis Thermal Lens",

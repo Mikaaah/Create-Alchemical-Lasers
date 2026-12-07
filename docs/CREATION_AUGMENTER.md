@@ -59,7 +59,7 @@ The five alchemical display names map to existing IDs for saved worlds and scrip
 | Ignis Thermal Lens | alchemicallaser:power_lens |
 | Glacies Cryo Lens | alchemicallaser:splitting_lens |
 | Aether Transmutation Lens | alchemicallaser:eclipse_lens |
-| Void Disintegration Lens | alchemicallaser:growth_lens |
+| Growth Lens | alchemicallaser:growth_lens |
 
 ## Verification
 

@@ -49,7 +49,7 @@ The final use completes its output and shatters the lens with crystal particles 
 | Quartz Focus | Magma block | Obsidian |
 | Glacies Cryo | Amethyst shard | Quartz |
 | Aether Transmutation | Quartz | Prismarine crystals |
-| Void Disintegration | Wheat seeds | Wheat |
+| Growth Lens | Wheat seeds | Wheat |
 | Quartz Focus | 4 amethyst shards | Amethyst block |
 | Glacies Cryo | Amethyst block | 4 amethyst shards |
 | Ignis Thermal | Obsidian | Crying obsidian |
