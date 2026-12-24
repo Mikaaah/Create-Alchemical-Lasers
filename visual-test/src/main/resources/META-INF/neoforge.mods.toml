@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="laserpreview"
+version="1.0"
+displayName="Alchemical Lasers client demonstration"
