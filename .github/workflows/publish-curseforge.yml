@@ -1,27 +1,29 @@
-name: Publish Alchemical Lasers 1.1.5 Growth Lens Hotfix to CurseForge
+name: Publish Alchemical Lasers 1.1.6 to CurseForge
 on:
   push:
-    branches: ['publish/curseforge-1.1.5-growth-lens-fix']
-    paths: ['release/1.1.5-growth-lens-fix/**', '.github/workflows/publish-curseforge.yml']
+    branches: ['publish/curseforge-1.1.6']
+    paths: ['release/1.1.6/**', '.github/workflows/publish-curseforge.yml']
 permissions:
   contents: read
 concurrency:
-  group: curseforge-alchemical-lasers-1.1.5-growth-lens-fix
+  group: curseforge-alchemical-lasers-1.1.6
   cancel-in-progress: false
 jobs:
   upload:
-    if: startsWith(github.event.head_commit.message, 'Publish Alchemical Lasers 1.1.5 Growth Lens Hotfix')
+    if: startsWith(github.event.head_commit.message, 'Publish Alchemical Lasers 1.1.6') && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Upload existing verified JAR and full HTML changelog
         env:
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-        run: python3 release/1.1.5-growth-lens-fix/publish_curseforge.py
+        run: python3 release/1.1.6/publish_curseforge.py
       - uses: actions/upload-artifact@v4
         with:
-          name: curseforge-1.1.5-growth-lens-fix-publish-result
+          name: curseforge-1.1.6-publish-result
           path: |
-            release/1.1.5-growth-lens-fix/publish-result.json
-            release/1.1.5-growth-lens-fix/Create-Alchemical-Lasers-1.1.5-Growth-Lens-Hotfix-Changelog.html
+            release/1.1.6/publish-result.json
+            release/1.1.6/Create-Alchemical-Lasers-1.1.6-Changelog.html
