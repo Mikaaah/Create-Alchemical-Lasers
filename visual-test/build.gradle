@@ -19,9 +19,9 @@ neoForge {
             client()
             gameDirectory=file('run')
             programArgument '--width'
-            programArgument '1280'
+            programArgument '1920'
             programArgument '--height'
-            programArgument '720'
+            programArgument '1080'
             jvmArgument '-Xmx4G'
             systemProperty 'lasers.preview', 'true'
         }

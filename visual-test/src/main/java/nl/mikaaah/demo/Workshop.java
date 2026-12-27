@@ -58,7 +58,7 @@ final class Workshop {
         }
         for(int side:new int[]{-1,1}) {
             lamp(side*5,68,-2);
-            block(side*6,67,-3,FLOWER_POT);
+            block(side*6,67,-3,POTTED_AZALEA_BUSH);
             for(int i=1;i<=3;i++) block(side*i,65,-3,POLISHED_DEEPSLATE);
         }
         if(z==0)lamp(0,68,-2);

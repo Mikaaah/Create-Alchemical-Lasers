@@ -1,12 +1,12 @@
-name: Laser client demonstration
+name: Laser gallery captures
 on:
   push:
-    branches: ['test/laser-client-demo-1.1.6']
+    branches: ['test/laser-gallery-1.1.6']
     paths: ['visual-test/**','.github/workflows/laser-demonstration.yml']
 permissions:
   contents: read
 concurrency:
-  group: laser-client-demo-116
+  group: laser-gallery-116
   cancel-in-progress: true
 jobs:
   preview:
@@ -25,38 +25,21 @@ jobs:
         run: |
           echo '379ee36c461235fa41051bf60460e4dd12b8266bb079bb0a0fa0e7c7cf5fff65  release/1.1.6/alchemical-lasers-1.1.6-neoforge-1.21.1.jar' | sha256sum -c
           mkdir -p visual-test/run/frames
-          printf '%s\n' 'onboardAccessibility:false' 'fullscreen:false' 'tutorialStep:none' 'skipMultiplayerWarning:true' 'pauseOnLostFocus:false' 'enableVsync:false' 'renderDistance:4' 'simulationDistance:5' 'graphicsMode:1' 'clouds:false' 'bobView:false' 'maxFps:60' 'gamma:0.65' 'soundCategory_master:0.0' 'guiScale:2' 'autoJump:false' 'showSubtitles:false' > visual-test/run/options.txt
+          printf '%s\n' 'onboardAccessibility:false' 'fullscreen:false' 'tutorialStep:none' 'skipMultiplayerWarning:true' 'pauseOnLostFocus:false' 'enableVsync:false' 'renderDistance:4' 'simulationDistance:5' 'graphicsMode:1' 'clouds:false' 'bobView:false' 'maxFps:60' 'gamma:0.9' 'soundCategory_master:0.0' 'guiScale:2' 'autoJump:false' 'showSubtitles:false' > visual-test/run/options.txt
           chmod +x gradlew
-          python3 -m pip install -q imageio-ffmpeg
       - name: Run the Minecraft client
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
           ALSOFT_DRIVERS: "null"
         run: |
-          timeout 710s xvfb-run -a -s '-screen 0 1600x900x24' ./gradlew --no-daemon -p visual-test runClient
+          timeout 710s xvfb-run -a -s '-screen 0 2080x1240x24' ./gradlew --no-daemon -p visual-test runClient
           test -f visual-test/run/frames/complete.txt
-      - name: Encode in-game frames
-        if: always()
-        run: |
-          cd visual-test/run/frames
-          mkdir -p ../results
-          ffmpeg=$(python3 -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')
-          for shot in pair belt; do
-            if test -f "$shot-0000.png"; then
-              "$ffmpeg" -loglevel warning -framerate 20 -i "$shot-%04d.png" -c:v libx264 -preset fast -crf 13 -pix_fmt yuv420p -movflags +faststart -an "../results/$shot.mp4"
-              for n in 0010 0040 0060 0090 0110 0130 0160 0180 0200 0220 0240; do
-                if test -f "$shot-$n.png"; then cp "$shot-$n.png" ../results/; fi
-              done
-            fi
-          done
-          cp -f *.txt ../results/ || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: laser-gameplay
+          name: laser-gallery
           retention-days: 1
           path: |
-            visual-test/run/results/
+            visual-test/run/frames/
             visual-test/run/logs/latest.log
             visual-test/run/crash-reports/
-            visual-test/run/frames/diagnostic*.png
